@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  proficiency: 1.5
+  icon_class_css: MyString
+  big_skill: one
+
+two:
+  name: MyString
+  proficiency: 1.5
+  icon_class_css: MyString
+  big_skill: two

@@ -10,9 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_21_000748) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_21_160949) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "big_skills", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "icon_class_css"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
 
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -21,6 +28,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_21_000748) do
     t.string "user_agent"
     t.bigint "user_id", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "skills", force: :cascade do |t|
+    t.bigint "big_skill_id", null: false
+    t.datetime "created_at", null: false
+    t.string "icon_class_css"
+    t.string "name"
+    t.float "proficiency"
+    t.datetime "updated_at", null: false
+    t.index ["big_skill_id"], name: "index_skills_on_big_skill_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -32,4 +49,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_21_000748) do
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "skills", "big_skills"
 end

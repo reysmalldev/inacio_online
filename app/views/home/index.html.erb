@@ -1,4 +1,17 @@
 <div>
-  <h1 class="font-bold text-4xl">Home#index</h1>
+  <h1 class="font-bold text-4xl">Home#a</h1>
   <p>Find me in app/views/home/index.html.erb</p>
 </div>
+<%= ui.navbar do %>
+  <%= ui.navbar_brand do %>
+    <%= link_to "Logo", root_path %>
+  <% end %>
+  <%= ui.navbar_main do %>
+    <%= ui.navbar_content do %>
+      <%= ui.breadcrumbs %>
+    <% end %>
+    <%= ui.navbar_actions do %>
+      <%= ui.btn "Action", url: "#" %>
+    <% end %>
+  <% end %>
+<% end %>

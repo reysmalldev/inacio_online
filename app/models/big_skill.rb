@@ -1,0 +1,2 @@
+class BigSkill < ApplicationRecord
+end
