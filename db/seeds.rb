@@ -7,3 +7,14 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# Admin
+if User.count.zero?
+  default_user = Rails.application.credentials.default_user
+
+  User.create!(
+    email_address: default_user[:email_address],
+    password: default_user[:password],
+    password_confirmation: default_user[:password],
+  )
+end
