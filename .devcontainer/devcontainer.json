@@ -50,5 +50,5 @@
 
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": "bin/setup --skip-server",
-  "postStartCommand": "bin/rails s"
+  "postStartCommand": "bin/dev"
 }
